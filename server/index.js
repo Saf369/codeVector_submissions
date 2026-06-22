@@ -48,7 +48,11 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'Internal server error' });
 });
 
-app.listen(PORT, () => {
-  console.log(`[server] API running on http://localhost:${PORT}`);
-  console.log(`[server] Using Supabase at ${process.env.SUPABASE_URL}`);
-});
+if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`[server] API running on http://localhost:${PORT}`);
+    console.log(`[server] Using Supabase at ${process.env.SUPABASE_URL}`);
+  });
+}
+
+export default app;

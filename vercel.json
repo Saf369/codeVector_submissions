@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/products", "destination": "/api/index.js" },
+    { "source": "/categories", "destination": "/api/index.js" },
+    { "source": "/dev/(.*)", "destination": "/api/index.js" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
